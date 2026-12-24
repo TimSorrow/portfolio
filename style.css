@@ -1129,6 +1129,131 @@ button:focus-visible {
     }
 }
 
+/* Desktop: the whole scale grows with the window. 1rem is 16px at 1000px wide,
+   ~18.6px at 1440, ~21.5px at 1920 and stops at 28px, so type, spacing and
+   panels keep their proportions instead of shrinking on large screens. */
+@media (min-width: 1001px) {
+    :root {
+        --text-xs: 0.75rem;
+        --text-sm: 0.85rem;
+        --panel: rgba(11, 11, 11, 0.92); /* wider panels cover more of the river */
+        --col-title: minmax(0, 5fr);
+        --col-text: minmax(0, 7fr);
+        --col-gap: 4rem;
+        font-size: clamp(100%, 62.5% + 0.6vw, 175%);
+    }
+    body {
+        font-size: 0.95rem;
+    }
+    section {
+        max-width: 70rem;
+    }
+
+    /* Sized with the ring in ascii-field.js: the name spans ~84% of it */
+    .hero .title {
+        font-size: clamp(3.3rem, min(6.4vw, 8.2vh), 8rem);
+    }
+    .hero-content {
+        gap: 0.8rem;
+    }
+    .page-hero .title {
+        font-size: clamp(1.7rem, 4.4vw, 3.6rem);
+    }
+    .page-hero-text {
+        max-width: 40rem;
+    }
+    .page-hero > .cta-button:not(:hover) {
+        background: var(--panel-strong); /* sits on the river */
+    }
+
+    /* Title on the left, text on the right */
+    .about-card {
+        width: 100%;
+        max-width: none;
+        display: grid;
+        grid-template-columns: var(--col-title) var(--col-text);
+        column-gap: var(--col-gap);
+    }
+    .about-card .section-label {
+        grid-column: 1 / -1;
+    }
+    .about-card .card-title {
+        margin-bottom: 0;
+    }
+
+    .project-card,
+    .agents-card {
+        max-width: none;
+    }
+    /* All slides share one grid cell, so the card keeps the tallest height */
+    .project-slides {
+        display: grid;
+        min-height: 0;
+    }
+    .project-slide,
+    .project-slide.active {
+        position: relative;
+        grid-area: 1 / 1;
+        display: grid;
+        grid-template-columns: var(--col-title) var(--col-text);
+        grid-template-rows: auto 1fr;
+        column-gap: var(--col-gap);
+    }
+    .project-header {
+        grid-row: 1 / -1;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 1.25rem;
+        margin-bottom: 0;
+    }
+    .project-header .project-link,
+    .agents-teaser .cta-button {
+        margin-left: -0.6rem; /* bracket lines up with the text edge */
+    }
+    .project-tech-tags {
+        align-content: flex-start;
+    }
+
+    .stack-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .contact-card {
+        max-width: 44rem;
+    }
+
+    .chat {
+        max-width: 50rem;
+        padding: 2rem;
+    }
+    .chat-log {
+        height: min(54vh, 30rem);
+    }
+    .chat .chat-msg {
+        max-width: 78%;
+    }
+
+    /* Controls that were fixed in px */
+    .slider-arrow,
+    .social-icon-link,
+    .chat-send {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    .slider-arrow svg,
+    .social-icon-link svg,
+    .chat-send svg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+    .slider-dot,
+    .chat-status {
+        width: 0.4rem;
+        height: 0.4rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     * {
         scroll-behavior: auto;

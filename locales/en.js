@@ -10,7 +10,7 @@ export default {
     'home.nav.stack': 'Tech Stack',
     'home.nav.contact': 'Contact',
     'home.hero.subtitle': 'AI Engineer & Creative Developer',
-    'home.hero.tagline': 'The material has to be created',
+    'home.hero.tagline': "Let's create together",
     'home.hero.cta': 'Contact me',
     'home.about.label': '01 // About',
     'home.about.title': 'Architecting Systems',
@@ -36,7 +36,7 @@ export default {
     'home.stack.coding': 'Creative Coding',
     'home.stack.cloud': 'Cloud Architecture',
     'home.contact.label': '05 // Contact',
-    'home.contact.title': "Let's build together",
+    'home.contact.title': "Let's create together",
     'home.contact.cta': 'Initiate Connection',
 
     // AI agents teaser on the home page

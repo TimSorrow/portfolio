@@ -55,6 +55,7 @@ export function initAsciiField(canvas, { stones: stoneLabels = [], ring = false,
 
     let W = 0, H = 0, DPR = 1, cols = 0, rows = 0;
     let cw = 10, ch = 18, fontPx = 13;
+    let scale = 1; // glyphs grow with the window on desktop, like 1rem in style.css
 
     // Glyph atlas
     const atlas = document.createElement('canvas');
@@ -114,11 +115,12 @@ export function initAsciiField(canvas, { stones: stoneLabels = [], ring = false,
         const amp1 = cols * 0.13, amp2 = cols * 0.07;
         const minHalf = isMobile ? 4 : 6;
         for (let r = 0; r <= rows; r += 1) {
+            const y = r * scale; // same bends on screen at any glyph size
             riverMid[r] = cols * 0.5
-                + amp1 * Math.sin(r * 0.055 + seed)
-                + amp2 * Math.sin(r * 0.021 + seed * 1.7)
-                + (smoothNoise(r * 0.08, 0, seed) - 0.5) * 3;
-            riverHalf[r] = Math.max(minHalf, cols * 0.085 + cols * 0.03 * Math.sin(r * 0.037 + seed * 0.5));
+                + amp1 * Math.sin(y * 0.055 + seed)
+                + amp2 * Math.sin(y * 0.021 + seed * 1.7)
+                + (smoothNoise(y * 0.08, 0, seed) - 0.5) * 3;
+            riverHalf[r] = Math.max(minHalf, cols * 0.085 + cols * 0.03 * Math.sin(y * 0.037 + seed * 0.5));
         }
     }
 
@@ -205,9 +207,10 @@ export function initAsciiField(canvas, { stones: stoneLabels = [], ring = false,
         W = window.innerWidth;
         H = window.innerHeight;
         const small = W < 640;
-        cw = small ? 11 : 10;
-        ch = small ? 20 : 18;
-        fontPx = small ? 14 : 13;
+        scale = Math.min(1.9, Math.max(1, 1 + (W - 1000) * 0.00045));
+        cw = small ? 11 : Math.round(10 * scale);
+        ch = small ? 20 : Math.round(18 * scale);
+        fontPx = small ? 14 : Math.round(13 * scale);
         cols = Math.ceil(W / cw);
         rows = Math.ceil(H / ch);
         canvas.width = Math.round(W * DPR);
@@ -293,19 +296,22 @@ export function initAsciiField(canvas, { stones: stoneLabels = [], ring = false,
     // Dotted ring framing the hero text; scrolls away with the first screen
     function drawRing(t) {
         const cy = H / 2 - scrollY;
-        const radius = Math.min(W * 0.47, H * 0.36, 360);
-        if (cy + radius < 0) return;
+        // Desktop: a wide oval, so the name stays large on short laptop screens
+        const wide = W > 1000;
+        const rx = wide ? Math.min(W * 0.39, H * 0.49) : Math.min(W * 0.47, H * 0.36, 360);
+        const ry = wide ? Math.min(rx * 0.92, H * 0.38) : rx * 0.92;
+        if (cy + rx < 0) return;
         const cx = W / 2;
         ctx.fillStyle = 'rgba(11, 11, 11, 0.9)';
         ctx.beginPath();
-        ctx.arc(cx, cy, radius - ch * 0.6, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, rx - ch * 0.6, (wide ? ry : rx) - ch * 0.6, 0, 0, Math.PI * 2);
         ctx.fill();
-        const steps = Math.floor((Math.PI * 2 * radius) / (cw * 1.15));
+        const steps = Math.floor((Math.PI * (rx + ry / 0.92)) / (cw * 1.15));
         for (let i = 0; i < steps; i += 1) {
             const a = (i / steps) * Math.PI * 2;
             const wobble = Math.sin(a * 5 + t * 0.6) * 3;
-            const x = cx + Math.cos(a) * (radius + wobble) - cw / 2;
-            const y = cy + Math.sin(a) * (radius + wobble) * 0.92 - ch / 2;
+            const x = cx + Math.cos(a) * (rx + wobble) - cw / 2;
+            const y = cy + Math.sin(a) * (ry + wobble * 0.92) - ch / 2;
             const h = hash(i, 5, seed);
             const char = h < 0.15 ? 'o' : h < 0.55 ? '·' : '.';
             const level = 2 + Math.round((Math.sin(a * 3 - t * 0.8) + 1) * 1.2);
@@ -315,7 +321,7 @@ export function initAsciiField(canvas, { stones: stoneLabels = [], ring = false,
 
     // Pixel stones: banded ovals of square "pixels", like old sprites
     function drawStones(t) {
-        const px = isMobile ? 4 : 5;
+        const px = isMobile ? 4 : Math.round(5 * scale);
         ctx.font = `${Math.max(10, fontPx - 2)}px ${FONT_FAMILY}`;
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'left';
