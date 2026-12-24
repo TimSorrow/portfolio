@@ -10,7 +10,7 @@ export default {
     'home.nav.stack': 'Стек',
     'home.nav.contact': 'Контакты',
     'home.hero.subtitle': 'AI-инженер и креативный разработчик',
-    'home.hero.tagline': 'Материю нужно создавать',
+    'home.hero.tagline': 'Давайте создавать вместе',
     'home.hero.cta': 'Связаться',
     'home.about.label': '01 // Обо мне',
     'home.about.title': 'Проектирую системы',
@@ -36,7 +36,7 @@ export default {
     'home.stack.coding': 'Креативный кодинг',
     'home.stack.cloud': 'Облачная архитектура',
     'home.contact.label': '05 // Контакты',
-    'home.contact.title': 'Давайте создадим вместе',
+    'home.contact.title': 'Давайте создавать вместе',
     'home.contact.cta': 'Написать',
 
     // AI agents teaser on the home page
